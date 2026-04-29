@@ -1,0 +1,67 @@
+schema: spec-driven
+
+context: |
+  project:
+    name: LTI - Talent Tracking System
+    description: Aplicación full-stack para seguimiento de talento con frontend en React y backend en Express usando Prisma ORM.
+
+  modules:
+    - name: frontend
+      path: frontend/
+      purpose: Cliente web en React inicializado con Create React App.
+      key_areas:
+        - src/
+        - public/
+        - build/
+    - name: backend
+      path: backend/
+      purpose: API en Express escrita en TypeScript con integración de Prisma.
+      key_areas:
+        - src/
+        - prisma/
+        - .env
+    - name: infrastructure
+      path: docker-compose.yml
+      purpose: Orquestación local de PostgreSQL mediante Docker Compose.
+
+  stack:
+    frontend:
+      - React
+      - Create React App
+      - Node.js + npm
+    backend:
+      - Express
+      - TypeScript
+      - Prisma ORM
+      - Node.js + npm
+    data:
+      - PostgreSQL
+    tooling:
+      - Docker Compose
+      - npm (dependencias y scripts por separado en frontend/backend)
+
+  conventions:
+    - Estructura dividida en dos aplicaciones principales: frontend y backend.
+    - Instalación de dependencias por separado en cada módulo (`npm install`).
+    - Backend expuesto en `http://localhost:3010` durante desarrollo.
+    - Frontend expuesto en `http://localhost:3000` durante desarrollo.
+    - Variables de entorno en `backend/.env`.
+    - Base de datos local levantada con Docker Compose (`docker-compose up -d`).
+    - Flujo recomendado de ejecución: build + dev/start por módulo según README.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+rules:
+  proposal:
+    - Mantener propuestas concretas y orientadas a implementación.
+    - Documentar supuestos cuando falte contexto explícito en README.
+  tasks:
+    - Separar tareas por módulo (frontend/backend/infra) siempre que sea posible.
+    - Incluir pasos de verificación local para backend, frontend y base de datos.

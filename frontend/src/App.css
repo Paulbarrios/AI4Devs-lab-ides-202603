@@ -1,38 +1,101 @@
-.App {
-  text-align: center;
+.app-shell {
+  margin: 0 auto;
+  max-width: 960px;
+  padding: 24px;
+  color: #102133;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.dashboard-card,
+.form-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15, 33, 62, 0.08);
+  margin-bottom: 20px;
+  padding: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.dashboard-card h1,
+.form-card h2 {
+  margin-top: 0;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.cta-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #1967d2;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+label {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 6px;
 }
 
-.App-link {
-  color: #61dafb;
+input,
+button {
+  border: 1px solid #d3ddea;
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 10px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+input:focus,
+button:focus,
+.cta-link:focus {
+  outline: 3px solid #bdd7ff;
+  outline-offset: 1px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.message {
+  border-radius: 8px;
+  margin: 12px 0;
+  padding: 10px;
+}
+
+.message.error {
+  background: #fce8e6;
+  color: #8f2828;
+}
+
+.message.success {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+button {
+  background: #0b57d0;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 14px;
   }
-  to {
-    transform: rotate(360deg);
+  .grid {
+    grid-template-columns: 1fr;
   }
 }
